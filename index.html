@@ -1,0 +1,263 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Маньяк і 10 дверей</title>
+<meta name="claude:search" content="Онлайн-гра на двох за кодом кімнати або проти комп’ютера: людина шукає три ключі за десятьма дверима, маньяк ховає їх і б’є сокирою. Колесо обирає ролі. Темний коридор. 10 doors horror multiplayer.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik+Wet+Paint&display=swap">
+<style>
+:root{color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);background:#08060a}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;color:#f3e9df;font:16px/1.45 system-ui,sans-serif;text-align:center;background:radial-gradient(ellipse at 50% 0,#5a2c22,#1a1016 45%,#08060a 80%) #08060a}
+main{max-width:540px;margin:0 auto;padding:18px 14px}
+[hidden]{display:none!important}
+h1{font:400 clamp(2.2rem,11vw,3.4rem)/1.1 'Rubik Wet Paint',system-ui;color:#ff3b30;text-shadow:0 0 24px #ff1a1a99,0 4px 0 #3a0000;margin:8px 0;animation:flick 4s infinite}
+h2{font-size:1.2rem;margin:14px 0 6px}
+button.b,input{font:700 1rem system-ui;border-radius:14px;padding:14px;margin:6px auto;display:block;width:min(100%,300px)}
+button.b{border:1px solid #ff8a75;background:linear-gradient(#d8362a,#7c0f0f);color:#fff;box-shadow:0 5px 0 #3d0606,0 0 22px #ff2a1a44;cursor:pointer}
+button.b:disabled{opacity:.35;cursor:default}
+button.g{background:linear-gradient(#43404c,#211f29);border-color:#777}
+input{border:2px solid #a9774a;background:#0006;color:#fff;text-align:center;letter-spacing:.4em}
+#code{font:800 3.4rem ui-monospace,monospace;letter-spacing:.2em;color:#ffd36a;text-shadow:0 0 20px #ffb30088}
+.villain{width:150px;height:150px;display:block;margin:6px auto}
+.eyes{animation:blink 2.5s infinite}
+#box{position:relative;width:250px;margin:36px auto}
+#box::before{content:"▼";position:absolute;top:-30px;left:0;right:0;font-size:2rem;color:#ffd36a;z-index:1}
+#wheel{position:relative;height:250px;border-radius:50%;border:10px solid #6b4426;background:conic-gradient(#b3201a 0 50%,#1f6f78 0);box-shadow:0 0 40px #ffb34755,inset 0 0 30px #000a;font-weight:800;font-size:1.3rem}
+#wheel span{position:absolute;top:44%;width:50%}
+#doors{display:grid;grid-template-columns:repeat(5,1fr);gap:22px 10px;margin:18px 0;padding:14px 10px 18px;border-radius:14px;background:repeating-linear-gradient(90deg,#2a1d24 0 18px,#241920 18px 36px);box-shadow:inset 0 0 40px #000}
+.door{position:relative;aspect-ratio:5/10;padding:0;border:4px solid #3b2416;border-bottom:0;border-radius:40% 40% 0 0/16% 16% 0 0;background:#000;perspective:300px;cursor:pointer;box-shadow:0 8px 10px #000c}
+.door>span{position:absolute;inset:0;border-radius:inherit}
+.room{background:radial-gradient(circle at 50% 30%,#b88a45,#2a1608 55%,#050302)}
+.leaf{transform-origin:left;transition:transform .7s;background:repeating-linear-gradient(90deg,#0000 0 9px,#0003 9px 10px),linear-gradient(100deg,#4e2815,#9c6034 45%,#5d3119)}
+.leaf::before,.leaf::after{content:"";position:absolute;left:16%;right:16%;top:28%;height:27%;border-radius:4px;box-shadow:inset 2px 2px 5px #000b,inset -2px -2px 3px #fc93}
+.leaf::after{top:62%}
+.leaf b{position:absolute;top:8%;left:22%;right:22%;border-radius:50%;background:radial-gradient(#ffe9a6,#a97c22);color:#231500;font:800 .8rem/1.6 system-ui}
+.leaf i{position:absolute;right:6%;top:56%;width:9px;height:9px;border-radius:50%;background:#ffe08a;box-shadow:0 0 6px #ffcf55}
+.door svg{position:absolute;display:none;pointer-events:none}
+.man{left:14%;bottom:0;width:84%;height:72%}
+.key{left:8%;top:10%;width:84%;height:14%}
+.mark{left:12%;top:45%;width:76%;height:15%;filter:drop-shadow(0 0 5px #ffd54a)}
+.axe{left:-10%;top:18%;width:120%;height:55%}
+.here .man,.got .key,.secret .mark,.hit .axe{display:block}
+.open .leaf{transform:rotateY(76deg)}
+.door:not(:disabled):hover{filter:brightness(1.3)}
+.door.sel{outline:4px solid #ffc93c;outline-offset:4px}
+.door:focus-visible{outline:3px solid #fff}
+.door:disabled{cursor:default}
+.door.hit{border-color:#ff2d20;box-shadow:0 0 24px #ff2d20;animation:shake .4s .8s}
+.hit .axe{animation:chop .4s .5s both}
+#msg{min-height:3em}
+@keyframes chop{from{opacity:0;transform:translate(40%,-70%) rotate(80deg)}}
+@keyframes shake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+@keyframes flick{0%,92%,96%,100%{opacity:1}94%{opacity:.55}}
+@keyframes blink{0%,90%,100%{opacity:1}95%{opacity:0}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute">
+<symbol id="man" viewBox="0 0 40 70"><path d="M13 44h6v22h-6zM21 44h6v22h-6z" fill="#35507a"/><path d="M11 65h9v5h-9zM20 65h9v5h-9z" fill="#111"/><path d="M9 30q0-9 11-9t11 9v17H9z" fill="#e8ab27"/><path d="M10 27L3 43l5 3 6-13zM30 27l7 14-5 3-6-11z" fill="#c68a10"/><path d="M34 42l8-6v18z" fill="#fff3" /><circle cx="20" cy="13" r="10" fill="#f2c7a0"/><path d="M10 13Q9 1 21 2t9 12q-4-8-10-6t-10 5z" fill="#4a2a17"/><g fill="#fff"><circle cx="16" cy="14" r="2.3"/><circle cx="24" cy="14" r="2.3"/></g><circle cx="16" cy="14" r="1"/><circle cx="24" cy="14" r="1"/><ellipse cx="20" cy="19" rx="2" ry="1.8" fill="#7a2e2e"/><rect x="31" y="40" width="7" height="4" fill="#999"/></symbol>
+<symbol id="axe" viewBox="0 0 50 50"><path d="M5 45L32 13l6 5L11 50z" fill="#9a6a38" stroke="#3b230e"/><path d="M25 8Q38-4 49 16q-9 0-11 10z" fill="#d5dae2" stroke="#444"/><path d="M49 16q-9 0-11 10" stroke="#d11" stroke-width="3" fill="none"/><path d="M8 8l20 30M2 16l16 24" stroke="#e5190f" stroke-width="2"/></symbol>
+<symbol id="key" viewBox="0 0 40 20"><path d="M10 2a8 8 0 1 0 7.7 10H25v5h4v-5h4v4h5V8H17.7A8 8 0 0 0 10 2zm0 5a3 3 0 1 1 0 6 3 3 0 0 1 0-6z" fill="#ffd54a" stroke="#6b4e00"/></symbol>
+<symbol id="bad" viewBox="0 0 100 100"><path d="M8 100q2-34 22-42Q24 10 50 6t20 52q20 8 22 42z" fill="#15101a" stroke="#7a1d1d" stroke-width="1.5"/><ellipse cx="50" cy="39" rx="14" ry="19" fill="#000"/><g class="eyes" fill="#ff2a1a"><path d="M39 34l9 4-8 2zM61 34l-9 4 8 2z"/></g><path d="M78 92L88 34" stroke="#8a5a30" stroke-width="5"/><path d="M84 36q14-16 16 6l-13 4z" fill="#cfd5de"/></symbol>
+</svg>
+<main>
+<h1>Маньяк і 10 дверей</h1>
+<section id="menu">
+<svg class="villain"><use href="#bad"/></svg>
+<p>Знайди всі 3 ключі. Життя лише одне.</p>
+<button class="b" id="create" disabled>Створити гру</button>
+<input id="inp" inputmode="numeric" maxlength="4" placeholder="КОД" aria-label="Код кімнати">
+<button class="b" id="join" disabled>Увійти за кодом</button>
+<button class="b g" id="solo">Грати проти комп’ютера</button>
+<p id="note">З’єднуємося…</p>
+</section>
+<section id="lobby" hidden><h2 id="lt"></h2><div id="code"></div><p id="lp"></p></section>
+<section id="spin" hidden><h2>На кого вкаже стрілка, той маньяк</h2><div id="box"><div id="wheel"><span id="w0" style="right:0"></span><span id="w1" style="left:0"></span></div></div><h2 id="role" aria-live="polite"></h2></section>
+<section id="game" hidden>
+<h2 id="who"></h2><div id="stats"></div>
+<div id="wait" hidden><svg class="villain"><use href="#bad"/></svg><h2 id="wt"></h2><p>Зачекай на свою чергу…</p></div>
+<div id="play"><h2 id="task"></h2><div id="doors"></div></div>
+<p id="msg" aria-live="polite"></p>
+<button class="b" id="ok"></button>
+</section>
+<button class="b g" id="back" hidden>У меню</button>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/mqtt@5.10.1/dist/mqtt.min.js"></script>
+<script>
+const $=id=>document.getElementById(id),rnd=n=>Math.floor(Math.random()*n),all=[...Array(10).keys()];
+let R,room,host,bot,S,me,gid,last,sel=new Set(),timer,off,session=0;
+const show=id=>{['menu','lobby','spin','game'].forEach(s=>$(s).hidden=s!==id);$('back').hidden=id==='menu';};
+const doors=all.map(i=>{
+  const d=document.createElement('button');
+  d.type='button';d.className='door';d.setAttribute('aria-label','Двері '+(i+1));
+  d.innerHTML=`<span class="room"><svg class="man"><use href="#man"/></svg><svg class="key"><use href="#key"/></svg></span><span class="leaf"><b>${i+1}</b><i></i></span><svg class="mark"><use href="#key"/></svg><svg class="axe"><use href="#axe"/></svg>`;
+  d.onclick=()=>{
+    if(S.phase==='hide'){if(sel.has(i))sel.delete(i);else if(sel.size<3)sel.add(i);}
+    else sel=new Set([i]);
+    render();
+  };
+  $('doors').append(d);return d;
+});
+const later=(f,ms)=>{clearTimeout(timer);timer=setTimeout(f,ms);};
+const blocked=()=>{const h=S.hits;return h.length>1&&h.at(-1)===h.at(-2)?h.at(-1):-1;};
+const fresh=()=>({keys:[],open:[],hits:[],lives:1,found:0,pos:-1,strike:-1});
+function set(p){
+  Object.assign(S,p);S.n++;
+  if(!bot)room.presence({s:{...S}});
+  render();
+}
+function startSpin(){
+  const m=rnd(2);
+  set({...fresh(),phase:'spin',m,a:m*180+30+rnd(120)});
+  later(()=>set({phase:'hide'}),5000);
+}
+function startBot(){
+  leave();bot=true;me=0;S={n:0};
+  const k=new Set();while(k.size<3)k.add(rnd(10));
+  set({...fresh(),phase:'move',m:1,keys:[...k]});
+}
+function apply(p,v){
+  if(!Array.isArray(v)||!v.every(i=>all.includes(i)))return;
+  const isM=p===S.m,i=v[0];
+  if(S.phase==='over')startSpin();
+  else if(S.phase==='hide'&&isM&&new Set(v).size===3&&v.length===3)set({keys:v,phase:'move'});
+  else if(S.phase==='move'&&!isM&&v.length&&!S.open.includes(i)){
+    set({move:i,phase:'strike'});
+    if(bot){
+      const c=all.filter(x=>x!==blocked());
+      reveal(c[rnd(c.length)]);
+    }
+  }
+  else if(S.phase==='strike'&&isM&&v.length&&i!==blocked())reveal(i);
+}
+function reveal(x){
+  const m=S.move;
+  set({phase:'reveal',pos:m,strike:x,open:[...S.open,m],hits:[...S.hits,x],found:S.found+(S.keys.includes(m)?1:0),lives:S.lives-(x===m?1:0)});
+  later(()=>set({phase:!S.lives||S.found===3?'over':'move'}),3200);
+}
+function render(){
+  if(S.phase==='lobby')return;
+  const p=S.phase,isM=me===S.m,changed=last!==S.n;
+  if(changed){last=S.n;sel=new Set();}
+  if(p==='spin'){
+    show('spin');
+    if(changed){
+      const W=$('wheel');
+      $('w0').textContent=me===0?'Ти':'Друг';$('w1').textContent=me===1?'Ти':'Друг';
+      $('role').textContent='Крутимо…';
+      W.style.transition='none';W.style.transform='none';W.offsetWidth;
+      W.style.transition='transform 3.5s cubic-bezier(.12,.7,.15,1)';
+      W.style.transform=`rotate(${2160-S.a}deg)`;
+      setTimeout(()=>$('role').textContent=isM?'Ти маньяк 🪓':'Ти людина 🔦',3600);
+    }
+    return;
+  }
+  show('game');
+  const turn=p==='hide'||p==='strike'?isM:p==='move'&&!isM;
+  const waiting=['hide','move','strike'].includes(p)&&!turn,over=p==='over',shown=over||p==='reveal';
+  $('wait').hidden=!waiting;$('play').hidden=waiting;
+  $('wt').textContent={hide:'Маньяк ховає ключі…',move:'Людина обирає двері…',strike:'Маньяк замахується…'}[p]||'';
+  $('who').textContent=isM?'Ти маньяк 🪓':'Ти людина 🔦';
+  $('stats').textContent=`${S.lives?'❤️':'🖤'}   🔑 ${S.found} з 3`;
+  const b=blocked();
+  $('task').textContent={hide:'Сховай ключі за 3 дверима',move:'Обери двері та шукай ключ',strike:'Куди вдарити?'+(b<0?'':` Двері №${b+1} зараз не можна.`),reveal:'Дивіться!',over:(S.lives>0)!==isM?'Перемога! 🎉':'Поразка 💀'}[p];
+  doors.forEach((d,i)=>{
+    const o=S.open.includes(i),k=S.keys.includes(i),c=d.classList;
+    c.toggle('open',o);c.toggle('here',S.pos===i);c.toggle('got',o&&k);
+    c.toggle('secret',p==='hide'?sel.has(i):!o&&k&&(over||p==='strike'&&isM));
+    c.toggle('hit',shown&&S.strike===i);c.toggle('sel',sel.has(i));
+    d.disabled=!turn||p==='move'&&o||p==='strike'&&b===i;
+  });
+  const n=S.pos+1;
+  $('msg').textContent=S.pos<0?'':`Людина в дверях №${n}: ${S.keys.includes(S.pos)?'є ключ!':'порожньо.'} Удар по №${S.strike+1}: ${S.strike===S.pos?'влучання! 🩸':'повз.'}`;
+  $('ok').hidden=!turn&&!over;
+  $('ok').textContent={hide:'Сховати ключі',move:'Зайти',strike:'Вдарити',over:'Зіграти ще'}[p]||'';
+  $('ok').disabled=!over&&sel.size!==(p==='hide'?3:1);
+}
+function leave(){
+  session++;clearTimeout(timer);
+  if(off)off();if(room)room.leave();
+  off=room=gid=S=null;bot=false;last=undefined;
+}
+function status(t,c){show('lobby');$('lt').textContent=t;$('code').textContent=c||'';$('lp').textContent='';}
+async function connect(code,isHost,again){
+  leave();const my=session;host=isHost;me=host?0:1;
+  status(host?'Створюємо гру…':'Заходимо в гру…');
+  let r;
+  try{r=await R.join(code);}catch(e){
+    if(my!==session)return;
+    if(host&&!again)connect((code[0]==='9'?'8':+code[0]+1)+code.slice(1),true,true);
+    else status('Не вдалося з’єднатися. Перевір інтернет і спробуй ще раз.');
+    return;
+  }
+  if(my!==session){r.leave();return;}
+  room=r;
+  if(host){
+    S={n:0,phase:'lobby'};room.presence({s:S,a:null,j:null});
+    status('Скажи другу цей код',code);$('lp').textContent='Чекаємо на другого гравця…';
+  }else{
+    room.presence({j:1,s:null,a:null});
+    later(()=>{if(!S)status('Поки не бачу такої гри. Перевір код, чекаємо…');},8000);
+  }
+  off=room.onPeers(({peers})=>{
+    const others=peers.filter(x=>!x.sameTab);
+    if(host){
+      const g=others.find(x=>gid?x.peer===gid:x.presence.j);
+      if(g&&!gid){gid=g.peer;S.g=gid;startSpin();}
+      else if(!g&&gid)$('msg').textContent='Друг відключився. Чекаємо…';
+      else if(g){if(g.presence.a&&g.presence.a.n===S.n)apply(1,g.presence.a.v);else render();}
+    }else{
+      const h=others.find(x=>x.presence.s),mine=peers.find(x=>x.sameTab);
+      if(!h){if(S)$('msg').textContent='Творець відключився. Чекаємо…';return;}
+      const s=h.presence.s;
+      if(s.g&&mine&&s.g!==mine.peer){status('У цій грі вже двоє гравців.');return;}
+      if(s.phase==='lobby'){status('Майже готово…');}
+      S=s;render();
+    }
+  });
+}
+$('ok').onclick=()=>{
+  const v=[...sel];
+  if(bot){if(S.phase==='over')startBot();else apply(0,v);}
+  else if(host)apply(0,v);
+  else{room.presence({a:{n:S.n,v}});$('ok').disabled=true;}
+};
+$('create').onclick=()=>connect(String(1000+rnd(9000)),true);
+$('join').onclick=()=>{const c=$('inp').value.trim();if(/^\d{4}$/.test(c))connect(c,false);else $('note').textContent='Введи 4 цифри коду.';};
+$('solo').onclick=startBot;
+$('back').onclick=()=>{leave();show('menu');};
+const BROKERS=['wss://broker.emqx.io:8084/mqtt','wss://broker.hivemq.com:8884/mqtt'];
+const net={join:code=>new Promise((ok,fail)=>{
+  const id=Math.random().toString(36).slice(2,10),base=`maniac10doors-uk7q/${code}/`,mine={},seen={[id]:mine};
+  let cb=null,ready=false;
+  const c=mqtt.connect(BROKERS[code[0]%2],{keepalive:20,connectTimeout:8000,will:{topic:base+id,payload:'',retain:true,qos:1}});
+  const emit=()=>cb&&cb({peers:Object.entries(seen).map(([peer,presence])=>({peer,presence,sameTab:peer===id}))});
+  const send=()=>c.publish(base+id,JSON.stringify(mine),{retain:true,qos:1});
+  const t=setTimeout(()=>{c.end(true);fail();},9000);
+  const api={
+    presence(p){Object.assign(mine,p);for(const k in mine)if(mine[k]===null)delete mine[k];send();},
+    onPeers(f){cb=f;emit();return()=>cb=null;},
+    leave(){cb=null;c.publish(base+id,'',{retain:true,qos:1},()=>c.end());}
+  };
+  c.on('error',()=>{});
+  c.on('connect',()=>{
+    c.subscribe(base+'+',{qos:1});
+    if(Object.keys(mine).length)send();
+    if(!ready){ready=true;clearTimeout(t);ok(api);}
+  });
+  c.on('message',(topic,data)=>{
+    const p=topic.slice(base.length);
+    if(p===id)return;
+    try{if(data.length)seen[p]=JSON.parse(data.toString());else delete seen[p];}catch(e){return;}
+    emit();
+  });
+})};
+if(window.mqtt){R=net;$('create').disabled=$('join').disabled=false;$('note').textContent='';}
+else $('note').textContent='Онлайн не завантажився: перевір інтернет і онови сторінку.';
+</script>
+</body>
+</html>
